@@ -1,0 +1,90 @@
+[
+  {
+    "id": 5,
+    "nome": "API de Clima",
+    "descricao": "Microsservico que consome uma API publica e devolve a previsao em JSON.",
+    "tecnologias": "PHP, REST",
+    "link_github": "https://github.com/usuario/clima",
+    "ano": 2026
+  },
+  {
+    "id": 10,
+    "nome": "teste2",
+    "descricao": "um teste",
+    "tecnologias": "PHP, HTML, CSS",
+    "link_github": "https://nicolas",
+    "ano": 2026
+  },
+  {
+    "id": 11,
+    "nome": "teste1",
+    "descricao": "teste",
+    "tecnologias": "php",
+    "link_github": "https://nicolas",
+    "ano": 2026
+  },
+  {
+    "id": 12,
+    "nome": "Projeto de teste",
+    "descricao": "",
+    "tecnologias": "",
+    "link_github": "",
+    "ano": 2026
+  },
+  {
+    "id": 16,
+    "nome": "Projeto de teste Aula 24",
+    "descricao": "Teste de autenticacao",
+    "tecnologias": "",
+    "link_github": "",
+    "ano": 2026
+  },
+  {
+    "id": 17,
+    "nome": "Projeto com tranca",
+    "descricao": "",
+    "tecnologias": "",
+    "link_github": "",
+    "ano": 2026
+  },
+  {
+    "id": 18,
+    "nome": "Projeto com tranca",
+    "descricao": "",
+    "tecnologias": "",
+    "link_github": "",
+    "ano": 2026
+  },
+  {
+    "id": 19,
+    "nome": "Projeto com tranca",
+    "descricao": "",
+    "tecnologias": "",
+    "link_github": "",
+    "ano": 2026
+  },
+  {
+    "id": 20,
+    "nome": "Projeto com tranca (editado)",
+    "descricao": "",
+    "tecnologias": "",
+    "link_github": "",
+    "ano": 2026
+  },
+  {
+    "id": 2,
+    "nome": "Sistema de Biblioteca",
+    "descricao": "CRUD de acervo e emprestimos, com busca e relatorios.",
+    "tecnologias": "PHP, MariaDB, Bootstrap",
+    "link_github": "https://github.com/usuario/biblioteca",
+    "ano": 2025
+  },
+  {
+    "id": 3,
+    "nome": "App de Tarefas",
+    "descricao": "Lista de tarefas com categorias, prazos e filtro por status.",
+    "tecnologias": "JavaScript, HTML, CSS",
+    "link_github": "https://github.com/usuario/tarefas",
+    "ano": 2025
+  }
+]
