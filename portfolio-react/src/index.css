@@ -255,3 +255,6 @@ input:focus-visible, textarea:focus-visible { outline-width: 2px; outline-offset
   .gestao-projetos li { align-items: stretch; }
   .gestao-projetos .gestao-acoes { width: 100%; }
 }
+
+/* Aula 29: o visitante distingue copia publicada de dados vivos da API. */
+.aviso-copia { border-left-color: var(--sucesso); color: var(--texto); }

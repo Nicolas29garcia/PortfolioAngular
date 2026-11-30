@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "publicar": "vite build --base=/PortfolioAngular/ --outDir ../docs && cp ../docs/index.html ../docs/404.html",
+    "copiar-dados": "node ./scripts/capturar-dados.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

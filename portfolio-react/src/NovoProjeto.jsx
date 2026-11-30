@@ -53,7 +53,9 @@ function NovoProjeto({ token, projetoEmEdicao, cancelarEdicao, onSalvo, onSessao
       }
       onSalvo(editando ? 'Projeto atualizado.' : 'Projeto ' + dados.id + ' cadastrado.');
     } catch (falha) {
-      setErro('Não deu para salvar: ' + falha.message);
+      setErro(falha instanceof TypeError
+        ? 'A API está fora do ar. Não é possível salvar projetos enquanto o Codespace estiver desligado.'
+        : 'Não deu para salvar: ' + falha.message);
     } finally {
       setSalvando(false);
     }

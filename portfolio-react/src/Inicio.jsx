@@ -9,6 +9,7 @@ function Inicio() {
   const [projetos, setProjetos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
+  const [mostrandoCopia, setMostrandoCopia] = useState(false);
 
   async function buscarProjetos() {
     try {
@@ -20,9 +21,23 @@ function Inicio() {
       const dados = await resposta.json();
       if (!Array.isArray(dados)) throw new Error('a API não retornou uma lista');
       setProjetos(dados);
+      setMostrandoCopia(false);
+      setErro('');
     } catch (falha) {
-      setProjetos([]);
-      setErro('Não deu para carregar os projetos: ' + falha.message + '.');
+      // Quando o Codespace estiver desligado, tente a copia JSON publicada no site.
+      try {
+        const respostaCopia = await fetch(import.meta.env.BASE_URL + 'projetos.json');
+        if (!respostaCopia.ok) throw new Error('cópia não publicada');
+        const copia = await respostaCopia.json();
+        if (!Array.isArray(copia)) throw new Error('cópia inválida');
+        setProjetos(copia);
+        setMostrandoCopia(true);
+        setErro('');
+      } catch {
+        setProjetos([]);
+        setMostrandoCopia(false);
+        setErro('Não deu para carregar os projetos: ' + falha.message + '.');
+      }
     } finally {
       setCarregando(false);
     }
@@ -31,6 +46,7 @@ function Inicio() {
   function atualizarProjetos() {
     setCarregando(true);
     setErro('');
+    setMostrandoCopia(false);
     buscarProjetos();
   }
 
@@ -88,6 +104,7 @@ function Inicio() {
           </div>
           <div className="estado-remoto" role="status" aria-live="polite" aria-atomic="true">
             {carregando && <p className="estado">Carregando projetos...</p>}
+            {!carregando && mostrandoCopia && <p className="estado aviso-copia">A API está indisponível. Estes projetos são uma cópia de reserva, publicada com o site; as alterações dependem da API.</p>}
             {!carregando && !erro && projetos.length === 0 && <p className="estado">Nenhum projeto publicado ainda.</p>}
             {!carregando && !erro && projetos.length > 0 && <p className="resumo-dados sucesso">{projetos.length} {projetos.length === 1 ? 'projeto publicado' : 'projetos publicados'}</p>}
           </div>

@@ -1,4 +1,5 @@
-// Porta 3000 pública do Codespace deste projeto, conferida nas duas consultas GET.
-const API = 'https://refactored-capybara-wr64g4qp54xph54g5-3000.app.github.dev';
+// O endereco publico da API vem da configuracao do Vite (Aula 29).
+// VITE_API_URL nao e segredo: tudo que comeca por VITE_ vai ao navegador.
+const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
 export default API;

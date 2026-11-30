@@ -1130,3 +1130,65 @@ Na gestão, `POST /api/login` confere as credenciais cadastradas no MariaDB. O t
 **Histórico exigido:** os commits `Aula 25:`, `Aula 26:` e `Aula 27:` já estavam no repositório; a entrega acrescenta o commit `Aula 28:`.
 
 **Uso de IA na Aula 28:** ChatGPT auxiliou a implementar as rotas, os formulários de gestão e as operações de cadastro/edição/exclusão, além de organizar este README conforme a Entrega B; o código deve ser conferido pelo estudante em seu Codespace.
+
+## 🚀 Aula 29 — Publicação do portfólio React (Entrega C)
+
+**Endereço previsto no GitHub Pages:** https://nicolas29garcia.github.io/PortfolioAngular/
+
+O endereço passa a funcionar quando a publicação **Settings → Pages → Deploy from a branch → main → /(docs) → Save** estiver ativada e o Pages terminar o deploy. Não confunda este link com o Codespace: os arquivos do React ficam no GitHub Pages, enquanto a API Node (porta 3000) e o MariaDB continuam no Codespace.
+
+### Publicar pela primeira vez (e atualizar depois)
+
+No Codespace, inicie o banco e a API em um terminal:
+
+```bash
+sudo service mariadb start
+cd /workspaces/PortfolioAngular/api-node
+node server.js
+```
+
+No painel **PORTS**, coloque a porta **3000 em Public**. Em `portfolio-react/.env`, confira e, se necessário, atualize `VITE_API_URL` com o endereço HTTPS da porta 3000 atual. Não coloque senhas ou tokens nesse arquivo: variáveis `VITE_` são públicas no JavaScript do navegador.
+
+No terminal do front (não é necessário deixar `npm run dev` rodando):
+
+```bash
+cd /workspaces/PortfolioAngular/portfolio-react
+npm install
+npm run lint
+npm run copiar-dados
+npm run publicar
+ls ../docs
+```
+
+- `npm run copiar-dados` consulta **a API real** em `http://127.0.0.1:3000` e gera `public/projetos.json` e `public/tecnologias.json`. Esses arquivos são uma cópia pública de reserva, não dados inventados. Se a API não estiver no ar, o comando falha sem escrever cópias novas. Para outra origem, use `API_COPIA_URL=https://... npm run copiar-dados`.
+- `npm run publicar` gera o build em `docs/`, na raiz do repositório, com `--base=/PortfolioAngular/`, e duplica `index.html` como `404.html`. O script não apaga `docs/aula-27/`, pois ali estão as evidências anteriores do projeto.
+- `src/main.jsx` usa `basename={import.meta.env.BASE_URL}` para que as rotas funcionem sob o subcaminho `/PortfolioAngular/`.
+- `index.html` já tem título próprio, `lang="pt-BR"`, descrição e favicon personalizado com as iniciais NG.
+
+Depois, na raiz, confira o que mudou e faça o commit com a **sua** conta:
+
+```bash
+cd /workspaces/PortfolioAngular
+git status --short
+git add README.md portfolio-react/package.json portfolio-react/src portfolio-react/scripts portfolio-react/.env portfolio-react/index.html portfolio-react/public/projetos.json portfolio-react/public/tecnologias.json docs/
+git commit -m "Aula 29: publica build React em docs com rotas e copias da API"
+git push origin main
+```
+
+No GitHub, vá a **Settings → Pages**, selecione a branch `main` e a pasta `/(docs)` e clique em **Save**. Aguarde a conclusão em **Actions**. Teste a página inicial, o endereço `/PortfolioAngular/gestao` digitado diretamente e o endereço inventado `/PortfolioAngular/qualquer`. O último usa `404.html` para carregar o roteador (o status HTTP 404 do GitHub Pages ainda é esperado).
+
+Para **publicar novamente** depois de mudar o código ou CSS: `npm run publicar`, `git add docs/ portfolio-react`, `git commit -m "Atualiza front publicado"` e `git push`. Um cadastro novo aparece sem publicar novamente **quando a API está no ar**, pois os projetos vêm do banco; mudanças no CSS exigem um novo build e deploy.
+
+### Com a API e sem a API
+
+| Tela | Codespace e API ligados | API parada |
+|---|---|---|
+| Início | Lê projetos reais com GET `/api/projetos` | Mostra os projetos salvos em `projetos.json`, **avisando que são uma cópia**; se não houver cópia, mostra erro em vez de branco |
+| Catálogo | Lê tecnologias reais com GET `/api/tecnologias` | Mostra `tecnologias.json` como **cópia de reserva**; sem cópia, mostra erro |
+| Gestão | Login, cadastro, edição e exclusão funcionam com a API e token | Informa que a API está indisponível; não é possível autenticar ou alterar o banco |
+
+**Onde mora cada peça:** o **front** (HTML, CSS e JS gerados) fica na pasta `docs/` do GitHub Pages e fica disponível sem o Codespace; a **API Node** continua no Codespace, porta 3000, e depende do processo ligado e da porta pública; o **MariaDB** continua no mesmo Codespace e precisa estar iniciado.
+
+**Antes de apresentar:** abra o Codespace, inicie MariaDB e API, confira a porta 3000 Public, verifique `VITE_API_URL` no último build e teste os links do Pages em uma aba anônima. Se a URL da API mudar, altere `.env`, rode `npm run publicar` e envie o novo build. A cópia de reserva também só muda quando `npm run copiar-dados` e a publicação forem executados novamente.
+
+**Uso de IA na Aula 29:** ChatGPT auxiliou a preparar a publicação no GitHub Pages, as mensagens de indisponibilidade, os scripts de cópia real dos dados públicos e a documentação; a publicação e os testes de navegador devem ser conferidos no Codespace pelo estudante.

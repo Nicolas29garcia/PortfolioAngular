@@ -44,7 +44,9 @@ function Gestao() {
       setSenha('');
       setAviso('');
     } catch (falha) {
-      setErro('Não deu para entrar: ' + falha.message);
+      setErro(falha instanceof TypeError
+        ? 'A API de gestão está indisponível. Ligue o Codespace, o banco e a API para entrar.'
+        : 'Não deu para entrar: ' + falha.message);
     } finally {
       setEntrando(false);
     }
@@ -76,7 +78,9 @@ function Gestao() {
       } catch (falha) {
         if (ativo) {
           setProjetos([]);
-          setErroProjetos('Não deu para carregar os projetos: ' + falha.message);
+          setErroProjetos(falha instanceof TypeError
+            ? 'A API está fora do ar. Para editar os projetos, ligue o Codespace e a API.'
+            : 'Não deu para carregar os projetos: ' + falha.message);
         }
       } finally {
         if (ativo) setCarregandoProjetos(false);
@@ -97,7 +101,9 @@ function Gestao() {
       if (!Array.isArray(dados)) throw new Error('a API não retornou uma lista');
       setProjetos(dados);
     } catch (falha) {
-      setErroProjetos('Não deu para atualizar os projetos: ' + falha.message);
+      setErroProjetos(falha instanceof TypeError
+        ? 'A API está fora do ar. Não é possível atualizar a gestão neste momento.'
+        : 'Não deu para atualizar os projetos: ' + falha.message);
     } finally {
       setCarregandoProjetos(false);
     }
@@ -132,7 +138,9 @@ function Gestao() {
       if (projetoEmEdicao?.id === projeto.id) setProjetoEmEdicao(null);
       setAviso('Projeto ' + projeto.id + ' excluído.');
     } catch (falha) {
-      setErroProjetos('Não deu para excluir: ' + falha.message);
+      setErroProjetos(falha instanceof TypeError
+        ? 'A API está fora do ar. Não é possível excluir projetos neste momento.'
+        : 'Não deu para excluir: ' + falha.message);
     } finally {
       setExcluindoId(null);
     }
