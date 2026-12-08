@@ -1,0 +1,35 @@
+name: Aula 29 - Verificar Portfolio React e API
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Conferir sintaxe da API e do verificador
+        run: |
+          node --check api-node/server.js
+          node --check api-node/criar-usuario.js
+          node --check api-node/verificar-entrega-a.js
+      - name: Instalar dependencias do React
+        working-directory: portfolio-react
+        run: npm install --no-audit --no-fund
+      - name: Lint e build da Aula 29
+        working-directory: portfolio-react
+        run: |
+          npm run lint
+          npm run build
+      - name: Conferir pacote publicado no repositorio
+        run: |
+          test -f docs/index.html
+          test -f docs/404.html
+          test -f docs/projetos.json
+          test -f docs/tecnologias.json
+          test -f docs/tema-esportivo.css

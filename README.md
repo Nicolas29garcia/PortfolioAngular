@@ -1211,3 +1211,43 @@ Para **publicar novamente** depois de mudar o código ou CSS: `npm run publicar`
 ### 📝 Registro da correção solicitada pelo professor — Entrega A
 
 O professor avaliou a versão até o commit `c35c949` e apontou que faltava `GET /api/projetos/todos`. A implementação posterior preserva `GET /api/projetos` público, mantém a busca de ID após a rota `/todos` e utiliza `autenticar` para listar projetos publicados e rascunhos. O código e a documentação foram corrigidos, sem alterar o banco do Codespace nem as notas lançadas no AVA. Uma eventual reconsideração do conceito depende do professor.
+
+## ✅ Correções após o feedback do professor — 08/12/2026
+
+A correção no AVA apontou **Entrega A: B**, **Entrega B: D (sem envio)** e **Entrega C: D (GitHub Pages não publicado e campo da tarefa incompleto)**. Os conceitos do AVA só podem ser alterados pelo professor; este commit não representa uma reavaliação.
+
+### Entrega A — rota privada e confirmação do dono
+
+- Em `api-node/server.js`, `GET /api/projetos/todos` usa `autenticar`, retorna `status`, não aplica `WHERE status` e vem **antes** de `/api/projetos/:id`. A consulta pública `GET /api/projetos` continua filtrando apenas publicados.
+- Para confirmar o **dono real no banco do seu Codespace**, sem compartilhar senha, execute com MariaDB e `node server.js` ligados, em outro terminal:
+
+```bash
+cd /workspaces/PortfolioAngular
+git pull --ff-only origin main
+cd api-node
+node verificar-entrega-a.js
+```
+
+O script consulta o banco **somente com SELECT**, faz login com sua própria conta em memória, testa os HTTP `401` e `200`, verifica se a rota privada inclui rascunhos e compara com a rota pública. **Não cria usuário, não muda senhas, não grava registros e não imprime token.** Se você já consegue entrar na Gestão, não execute `criar-usuario.js` novamente.
+
+- O commit antigo `arrumar catalogo` não foi reescrito: forçar mudança de histórico poderia romper os clones/Codespaces já existentes. Esta correção foi registrada em commits novos com prefixo `Aula 24:`.
+
+### Entrega B — envio no AVA
+
+O código React encontra-se em `portfolio-react/` e a seção **Portfólio em React — Aula 28** deste README descreve a Entrega B. **O professor informou que não encontrou envio no AVA**, então o código/commit não substitui esse envio. Como a tarefa foi encerrada, solicite ao professor abertura para reenvio, sem afirmar que a nota já mudou.
+
+### Entrega C — GitHub Pages
+
+Os arquivos para publicação estão em `docs/index.html`, `docs/404.html`, `docs/assets/`, `docs/projetos.json` e `docs/tecnologias.json`. O `docs/tema-esportivo.css` aplica também ao pacote já gerado o tema que foi commitado após o build da Aula 29; um novo `npm run publicar` colocará esse tema diretamente no CSS gerado pelo Vite, sem precisar do link adicional.
+
+**A ativação exige uma ação do proprietário no GitHub:** `Settings → Pages → Build and deployment → Deploy from a branch → main → /(docs) → Save`. O repositório conter a pasta `docs` **não** significa que o Pages já esteja ativado.
+
+Depois de ativar, confira em uma aba anônima:
+
+- https://nicolas29garcia.github.io/PortfolioAngular/
+- https://nicolas29garcia.github.io/PortfolioAngular/gestao
+- https://nicolas29garcia.github.io/PortfolioAngular/rota-inventada
+
+O início deve carregar projetos reais quando a API estiver ligada ou a **cópia de reserva** quando estiver parada; a Gestão só funciona com API e MariaDB ativos. Registre no AVA os links do repositório e do site, a autoavaliação e onde o professor encontra o código — **se o professor autorizar reabertura da tarefa**.
+
+**Teste executado aqui:** revisão do código e conteúdo do repositório. **Ainda não foram executados aqui:** login real do usuário no MariaDB do Codespace, build completo do Vite após o novo tema e confirmação da publicação pública; dependem, respectivamente, da sessão local e das configurações do Pages.
