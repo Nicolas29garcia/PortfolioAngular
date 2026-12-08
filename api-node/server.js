@@ -111,6 +111,19 @@ app.delete('/api/projetos/:id', autenticar, async (req, res) => {
   }
 });
 
+// Aula 24 (correcao da Entrega A): rota privada que inclui publicados e rascunhos.
+// Importante: deve vir ANTES de '/api/projetos/:id' para nao tratar 'todos' como ID.
+// GET /api/projetos/todos exige o mesmo JWT das operacoes de escrita.
+app.get('/api/projetos/todos', autenticar, async (req, res) => {
+  try {
+    const sql = 'SELECT id, nome, descricao, tecnologias, link_github, ano, status FROM projetos ORDER BY ano DESC, id';
+    const [projetos] = await pool.query(sql);
+    res.json(projetos);
+  } catch (erro) {
+    res.status(500).json({ erro: 'Falha no servidor: ' + erro.message });
+  }
+});
+
 // Rota para procurar um projeto pelo ID
 app.get('/api/projetos/:id', async (req, res) => {
     try {

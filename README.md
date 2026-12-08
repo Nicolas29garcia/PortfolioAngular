@@ -865,6 +865,7 @@ printf '\n'
 |---|---|---|---|
 | GET | `/api/projetos` | Pública | `200 OK` |
 | GET | `/api/projetos/:id` | Pública | `200 OK` |
+| GET | `/api/projetos/todos` | Token obrigatório | `200 OK` |
 | POST | `/api/projetos` | Token obrigatório | `201 Created` |
 | PUT | `/api/projetos/:id` | Token obrigatório | `200 OK` |
 | DELETE | `/api/projetos/:id` | Token obrigatório | `204 No Content` |
@@ -880,7 +881,20 @@ As rotas protegidas retornam `401 Unauthorized` quando o token está ausente, in
 
 A rota pública `GET /api/projetos` retorna somente projetos com status `publicado`.
 
-A rota `/api/projetos/todos` não está implementada nesta correção. Ela pertence ao nível A da entrega; esta revisão trata os requisitos de B. A documentação anterior afirmava sua existência incorretamente.
+**Correção após o feedback do professor:** a rota privada `GET /api/projetos/todos` foi acrescentada a `api-node/server.js` antes de `GET /api/projetos/:id`. Ela usa o middleware `autenticar`, exige `Authorization: Bearer <token>` e consulta **todos os projetos**, inclusive rascunhos, **sem `WHERE status`**. Ao contrário da rota pública, também devolve o campo `status`.
+
+Conferência no Codespace, com a API reiniciada e MariaDB ligado (não inclua sua senha nem token em commits ou no AVA):
+
+```bash
+curl -i http://localhost:3000/api/projetos/todos
+# Esperado sem token: HTTP 401 + mensagem de autenticação.
+
+# Após obter um token real pelo login, em variável local TOKEN:
+curl -i http://localhost:3000/api/projetos/todos -H "Authorization: Bearer $TOKEN"
+# Esperado com token válido: HTTP 200 e lista JSON, incluindo status publicado/rascunho.
+```
+
+**Atenção:** estes comandos documentam o teste a realizar; não afirmam que foi executado no banco pessoal do Codespace. A confirmação do usuário no banco e os resultados reais dependem da execução local.
 
 ### ⏱️ Validade do token
 
@@ -919,7 +933,7 @@ A API mantém `cors()` antes das rotas. Não interrompa MariaDB compartilhado pa
 
 ## Autoavaliação da Entrega A — para revisão de Nicolas
 
-**B pretendido, condicionado à configuração e conferência do dono no Codespace.** As escritas de catálogo e a tranca estão em `api-node/server.js`; a validade de 30 minutos e as mensagens 401 estão no mesmo arquivo e nas seções de autenticação/validade deste README; os sete pedidos e os testes adicionais estão em “Login e autenticação — Aula 24 / correção da Entrega A”. O hash e o prompt oculto estão em `api-node/criar-usuario.js`; os dois limites reais estão em “O que esta API ainda não faz”. Não declaro B plenamente comprovado enquanto faltar conferir o dono com e-mail próprio no banco existente. Não foi implementado o nível A nem reescrito o histórico.
+**B pretendido, condicionado à configuração e conferência do dono no Codespace.** As escritas de catálogo e a tranca estão em `api-node/server.js`; a validade de 30 minutos e as mensagens 401 estão no mesmo arquivo e nas seções de autenticação/validade deste README; os sete pedidos e os testes adicionais estão em “Login e autenticação — Aula 24 / correção da Entrega A”. O hash e o prompt oculto estão em `api-node/criar-usuario.js`; os dois limites reais estão em “O que esta API ainda não faz”. Não declaro B plenamente comprovado enquanto faltar conferir o dono com e-mail próprio no banco existente. Após o feedback, a rota do nível A foi adicionada conforme a seção “Projetos publicados e rascunhos”, mas sua execução com a conta do dono ainda precisa ser validada no Codespace. O histórico antigo não foi reescrito.
 
 ## 📚 Versionamento
 
@@ -1192,3 +1206,8 @@ Para **publicar novamente** depois de mudar o código ou CSS: `npm run publicar`
 **Antes de apresentar:** abra o Codespace, inicie MariaDB e API, confira a porta 3000 Public, verifique `VITE_API_URL` no último build e teste os links do Pages em uma aba anônima. Se a URL da API mudar, altere `.env`, rode `npm run publicar` e envie o novo build. A cópia de reserva também só muda quando `npm run copiar-dados` e a publicação forem executados novamente.
 
 **Uso de IA na Aula 29:** ChatGPT auxiliou a preparar a publicação no GitHub Pages, as mensagens de indisponibilidade, os scripts de cópia real dos dados públicos e a documentação; a publicação e os testes de navegador devem ser conferidos no Codespace pelo estudante.
+
+
+### 📝 Registro da correção solicitada pelo professor — Entrega A
+
+O professor avaliou a versão até o commit `c35c949` e apontou que faltava `GET /api/projetos/todos`. A implementação posterior preserva `GET /api/projetos` público, mantém a busca de ID após a rota `/todos` e utiliza `autenticar` para listar projetos publicados e rascunhos. O código e a documentação foram corrigidos, sem alterar o banco do Codespace nem as notas lançadas no AVA. Uma eventual reconsideração do conceito depende do professor.
