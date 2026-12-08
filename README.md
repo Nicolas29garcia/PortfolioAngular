@@ -1251,3 +1251,20 @@ Depois de ativar, confira em uma aba anônima:
 O início deve carregar projetos reais quando a API estiver ligada ou a **cópia de reserva** quando estiver parada; a Gestão só funciona com API e MariaDB ativos. Registre no AVA os links do repositório e do site, a autoavaliação e onde o professor encontra o código — **se o professor autorizar reabertura da tarefa**.
 
 **Teste executado aqui:** revisão do código e conteúdo do repositório. **Ainda não foram executados aqui:** login real do usuário no MariaDB do Codespace, build completo do Vite após o novo tema e confirmação da publicação pública; dependem, respectivamente, da sessão local e das configurações do Pages.
+
+### Corrigir login HTTP 401 no teste da Entrega A
+
+Se `node verificar-entrega-a.js` mostrar **"OK: e-mail do dono encontrado no banco"** seguido de **"Login nao autorizado (HTTP 401)"**, o banco foi encontrado, mas as credenciais foram rejeitadas pela API. Esse erro geralmente significa que a senha digitada nao confere com o hash salvo para esse e-mail (confira tambem que a API usa o mesmo banco).
+
+Para redefinir **apenas a senha desse usuario** no Codespace, sem criar outro usuario ou apagar projetos:
+
+```bash
+cd /workspaces/PortfolioAngular
+git pull --ff-only origin main
+cd api-node
+node redefinir-senha.js seu-email@exemplo.com
+```
+
+O terminal solicita **uma senha NOVA** duas vezes, de forma oculta, com no minimo 8 caracteres. Nao a passe na linha de comando nem compartilhe no chat/AVA. O programa usa `bcrypt.hash` e `UPDATE usuarios SET senha_hash` com o ID e e-mail confirmados no banco; nao modifica projetos, tecnologias ou outros usuarios.
+
+Com MariaDB e `node server.js` ligados, execute novamente `node verificar-entrega-a.js` em outro terminal, usando a senha nova. Se o script ainda receber 401, confirme se a API que responde na porta 3000 esta conectada ao mesmo `dwii_db` desse Codespace. Nao execute `setup.sql` para corrigir login.

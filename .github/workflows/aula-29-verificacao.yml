@@ -18,6 +18,7 @@ jobs:
           node --check api-node/server.js
           node --check api-node/criar-usuario.js
           node --check api-node/verificar-entrega-a.js
+          node --check api-node/redefinir-senha.js
       - name: Instalar dependencias do React
         working-directory: portfolio-react
         run: npm install --no-audit --no-fund
